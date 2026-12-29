@@ -94,11 +94,13 @@ Offensive findings reported to a program are scored with **CVSS** instead, becau
 
 ## 5. Where people tend to slip
 
-- Writing a new helper, component or colour that the project already has. Search first.
-- Fixing the one caller in the bug report while the shared function stays broken.
-- Hiding a button and calling it authorization. The server decides.
-- Catching an error and returning an empty list, so a failure looks like "no data".
-- Shipping only the happy screen: no loading, empty, error or long-text state.
-- Declaring done from reading the code when it could have been run.
-- Calling a vulnerability "confirmed" from reading code or a single status code, without reproducing it against a second account or from a logged-out session.
-- Writing up a theoretical finding that will come back rejected, instead of killing it in five minutes.
+A quick index of the traps; each is covered in full where noted, not re-explained here.
+
+- A new helper, component or colour the project already has — search first (`code.md`).
+- Fixing the one caller in the bug report while the shared function stays broken (`code.md`).
+- Hiding a button and calling it authorization; the server decides (`security.md`).
+- An error caught and turned into an empty list, so a failure looks like "no data" (`code.md`).
+- Only the happy screen: no loading, empty, error or long-text state (`ui-quality.md`).
+- Declaring done from reading the code when it could have been run (§3).
+- Calling a vulnerability "confirmed" from code or a single status code, without reproducing it against a second account or a logged-out session (`offensive-triage.md`).
+- Writing up a theoretical finding instead of killing it in five minutes (`offensive-triage.md`).

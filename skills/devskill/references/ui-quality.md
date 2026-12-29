@@ -35,7 +35,7 @@ Where it matters, state survives a refresh and behaves across multiple tabs. A f
 
 ## Accessibility (hard requirements)
 
-- **Contrast:** run `scripts/contrast.py` on the text/background pairs; meet WCAG AA. Design within it (`ui-design.md`), verify it here.
+- **Contrast:** run `scripts/contrast.py` on the text/background pairs; meet WCAG AA. Never assert a pair passes without computing it — grey-on-grey is the common hallucination (`#555` on black is 2.8:1, a fail, though it "looks" fine). Over a photo or gradient, check the worst spot the text crosses, not the best; add a scrim if any part fails. Design within it (`ui-design.md`), verify it here.
 - Every action has a keyboard path, with a visible focus ring. Tab order follows reading order.
 - Icon-only controls (the hamburger, close, icon buttons) have accessible labels. Use semantic elements and roles; do not rebuild a `<button>` or `<select>` out of divs without the behaviour.
 

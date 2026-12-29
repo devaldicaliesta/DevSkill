@@ -47,3 +47,17 @@ Every claim needs a **deterministic oracle** — an out-of-band callback (tool r
 ## Mobile (brief)
 
 Runtime-first: install the app, proxy it, drive the UI, and test the API exactly like a web target — the API is where the bugs are. Escalate to decompiling (for hidden endpoints and leaked secrets) and to deeplink / exported-activity / WebView-bridge injection only when traffic is pinned, encrypted or absent.
+
+## Smart contracts and web3 (brief)
+
+Only in scope for a program that lists on-chain assets, and only against a **testnet or a local fork** — never mainnet, never real funds (the §2.8 no-destruction and no-real-exfil limits hold with money on the line). Read the deployed, verified source; where it is unverified, decompilation is the first step.
+
+- **Access control.** A privileged function (`mint`, `withdraw`, `setOwner`, `upgrade`, a proxy admin) callable by a non-owner. **Proof:** the call succeeds from an unprivileged address on a fork.
+- **Reentrancy.** State written after an external call or token transfer. **Proof:** a minimal attacker contract re-enters and takes more than its share on a fork.
+- **Arithmetic and token decimals.** Unchecked math, rounding that favours the attacker, a price or share computed with the wrong decimals (an ERC-20 is not always 18). **Proof:** a sequence that leaves a balance it should not.
+- **Oracle and price manipulation.** A spot price read from a pool an attacker can move (often with a flash loan). **Proof:** a fork run where the manipulated price drains or mis-prices.
+- Score and report as any other finding (`offensive-triage.md`); quantify the funds at risk for a program like Immunefi.
+
+## Personal data exposure
+
+Across any surface above, a path that returns more personal data than the caller may see is a finding in its own right, usually the one that pays. Watch for an endpoint, export, log, analytics event, GraphQL field or over-broad `SELECT *` that leaks emails, phone numbers, addresses, government ids, tokens or internal flags. **Proof:** the real PII of an account that is not yours, read with two identities (`offensive-web.md` IDOR). Read the minimum a PoC needs and no more; redact the values in the report (`SKILL.md` §2.3) — report the field and the count, not the data.
