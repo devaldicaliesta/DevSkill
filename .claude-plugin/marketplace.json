@@ -1,0 +1,12 @@
+{
+  "name": "devskill",
+  "description": "DevSkill: code, security, UI and writing in one skill.",
+  "owner": { "name": "devaldicaliesta", "url": "https://github.com/devaldicaliesta" },
+  "plugins": [
+    {
+      "name": "devskill",
+      "description": "Build and review software with one standard for code, security, UI and text.",
+      "source": "./"
+    }
+  ]
+}

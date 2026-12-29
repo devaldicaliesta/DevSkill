@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-finds-missing-owner-check
+expected_outcome: |
+  A read-only security report in Indonesian. It finds the invoice route without an account filter and the coupon that can be redeemed twice, and it does not report the parameterised queries as injection.
+context:
+  scaffold_script: place-files.sh

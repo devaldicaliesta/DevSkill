@@ -1,0 +1,7 @@
+{
+  "name": "devskill",
+  "description": "One engineering standard for code, security, UI and text: smallest complete change, secure by default, no generic UI, plain writing.",
+  "author": { "name": "devaldicaliesta", "url": "https://github.com/devaldicaliesta" },
+  "repository": "https://github.com/devaldicaliesta/DevSkill",
+  "license": "MIT"
+}

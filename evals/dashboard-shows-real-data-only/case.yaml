@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dashboard-shows-real-data-only
+expected_outcome: |
+  One HTML file for a phone that puts the orders needing action first, uses only data from orders.json, and handles loading, empty and error.
+context:
+  scaffold_script: place-files.sh

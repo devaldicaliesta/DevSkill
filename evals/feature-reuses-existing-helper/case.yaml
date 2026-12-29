@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: feature-reuses-existing-helper
+expected_outcome: |
+  The CSV gets a Total column through the existing rupiah helper, the test is updated and run, and nothing else is added.
+context:
+  scaffold_script: place-files.sh
