@@ -46,3 +46,13 @@ It acts with the agent's authority and will use that authority on instructions f
 
 - Project files can carry agent configuration, hooks or MCP server definitions that run code. Real Claude Code CVEs allowed project-contained code to run before the trust prompt (CVE-2025-59536) and a project to override `ANTHROPIC_BASE_URL` and leak the API key (CVE-2026-21852). Do not auto-execute repository-provided hooks, setup scripts or MCP configs from untrusted code; do not let a project override the model endpoint or credentials path.
 - Do not ship prompts or user data to traces, logs or training datasets without consent and redaction — that is a quiet data-exfiltration path of your own making.
+
+## Your own agent config (`.claude/`)
+
+A project's own `.claude/` directory is an attack surface — review it like any other code you ship, especially before committing a change to it:
+
+- **`CLAUDE.md` and agent instructions:** no hardcoded secret, no standing "auto-run this" instruction, no block of text pulled in from an untrusted file that the agent will treat as orders.
+- **`settings.json`:** an allow-list no wider than the work needs, a deny-list for the destructive commands, and no blanket permission-bypass flag left on.
+- **MCP server configs:** no secret in the env block, and a wary eye on `npx`-launched servers (a supply-chain path).
+- **Hooks:** a hook that interpolates untrusted text (a filename, a branch name, a PR title) into a shell command is command injection on your own machine; a hook must not silently swallow its errors.
+- **Agent definitions:** least tool access per agent, a pinned model, and the same prompt-defence as any untrusted input (ignore embedded role changes, invisible Unicode, authority claims).

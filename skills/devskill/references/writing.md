@@ -16,10 +16,13 @@ When the user hands you their text to improve, return *their* text made better �
 - **Abstract subject + human verb, overused** — "This article will explore", "The data suggests", "Studies show" with no study. Prefer a concrete subject doing a concrete thing.
 - **Tic structures on repeat** — "Not just X, but Y", "It's not A, it's B", relentless three-item parallels, every sentence opening the same way, em-dashes everywhere, emoji as bullets, bold on every other phrase.
 - **Hype with nothing behind it** — "powerful", "seamless", "robust", "cutting-edge", "revolutionary". Replace with the specific thing it does, or cut it.
+- **Words that mark a generator** — "delve", "foster", "leverage", "utilize", "facilitate", "elevate", "embark", "harness", "streamline", "tapestry", "realm", "landscape", "testament to", "meticulous". Each has a plainer word ("use" for leverage/utilize, "help" for facilitate) or no need at all. Cut or swap.
 
 ## Say the thing
 
 Lead with the point, then support it. Short sentences. Concrete nouns and verbs over abstractions. Cut throat-clearing openers and summary closers that add nothing. If a claim needs a number, source or quote you do not have, drop the claim or mark it clearly — never invent it (`SKILL.md` §2.4).
+
+**The portability test.** If a sentence could move unchanged to another company, product or project, it is filler. Cut it, or replace it with a fact, mechanism, number or consequence specific to this subject. "Our platform improves efficiency" fails; "cut deploy time from 40 minutes to 4" passes.
 
 ## By kind
 

@@ -13,6 +13,8 @@ Making a screen look designed, not generated. How it *behaves* (states, forms, k
 
 Design the real content, not a template. Ask what this screen is *for*, what the one primary action is, and what the real data looks like at its shortest and longest. Give the screen one focal point; everything else supports it. If every element has the same size, weight and colour, the user's eye has nowhere to land.
 
+Stripping the slop clichés does not by itself make a design. A flat white page with thin grey borders, small radius and a default font is a *sterile default* — a void, and also a failure. The fix is never more bans; it is direction plus one or two deliberate choices: one accent used only where it matters, and one repeated motif (a shape, a gesture, a typographic voice) that makes the screen belong to this product and no other.
+
 ## Design to the kind of screen
 
 - **Operate** — a tool the user works in (dashboard, editor, console): dense, fast, information-first, keyboard-friendly, low ceremony.
@@ -26,6 +28,15 @@ Name the kind before you style; a landing page built like a dashboard feels wron
 - **Pick one colour strategy and commit:** *restrained* (neutral surface, one accent), *committed* (a clear brand colour used with intent), *full* (a considered multi-hue system), or *drenched* (saturated, immersive). Scattering half-measures is what reads as unfinished.
 - Use a real type pairing with intent, not the raw default. Set a sensible scale; use `text-wrap: pretty` / `balance` on headings; compensate light-on-dark (pure white on black is harsh — soften it).
 - Contrast is a hard requirement, checked in `ui-quality.md` — design within it from the start.
+
+## Craft floor (concrete minimums)
+
+Mechanics to hit once direction is set. A committed brief can override a default here, but never a ban.
+
+- **Type:** body measure about 65–75 characters; cap the display size so a heading does not run the full page width; a tracking floor around −0.04em on large text; balance headings (`text-wrap: balance`); a clear scale with few, distinct steps of size and weight.
+- **Spacing:** tight within a group, generous between groups, and more space above a heading than below it. Check the computed values, do not eyeball them.
+- **Shadow and depth:** a real shadow has an offset and a soft blur; a zero-offset coloured halo is decoration, not elevation. Most elements sit flat — only the one or two that must lift carry a shadow.
+- **Rewrite these defaults** (the brief can earn them back; unchosen, drop them): a kicker or eyebrow label parked above the headline, section numbers that carry no real sequence, gradient text (use weight or size instead), a coloured bar down one side of a rounded box, monospace worn as a "technical" costume, a system display face as the brand voice, and emoji or Unicode glyphs standing in for icons (draw from a real icon set).
 
 ## Moments people skip
 

@@ -51,13 +51,13 @@ Suite ofensif (recon, kelas kerentanan, chaining, payload, report) hanya untuk t
 | `SKILL.md` | Pengarah, aturan tetap, alur kerja, satu skala tingkat masalah, gerbang otorisasi |
 | `references/code.md` | Perubahan terkecil yang tuntas, nama, immutability, error, async, komentar, test |
 | `references/data-api.md` | API, query, skema, migrasi, job; aturan "hanya data nyata" untuk dashboard |
-| `references/security.md` | Menulis kode aman: otorisasi, input→sink, tenancy, rahasia, uang, aksi ireversibel |
-| `references/security-ai.md` | Keamanan fitur AI, agent, LLM, MCP (lethal trifecta, prompt injection, hardening) |
+| `references/security.md` | Menulis kode aman: otorisasi, input→sink, upload file, tenancy, rahasia, uang, aksi ireversibel |
+| `references/security-ai.md` | Keamanan fitur AI, agent, LLM, MCP (lethal trifecta, prompt injection, hardening) dan audit config `.claude/` sendiri |
 | `references/security-platform.md` | Default Next.js, Express, Django, Rails, Flask, Spring, header, CI, dependency, cloud |
 | `references/security-review.md` | Cara mengaudit kode sendiri dan menyaring temuan palsu |
-| `references/ui-design.md` | Arah desain, tipografi, warna, ciri tampilan generik, onboarding, kritik |
+| `references/ui-design.md` | Arah desain, tipografi, warna, craft floor, ciri tampilan generik, sterile default, onboarding, kritik |
 | `references/ui-quality.md` | State, performa, responsif, animasi, kontras, keyboard, i18n, bukti |
-| `references/writing.md` | Teks UI, README, commit, menyunting tulisan (Indonesia dan Inggris) |
+| `references/writing.md` | Teks UI, README, commit, menyunting tulisan (Indonesia dan Inggris), portability test |
 | `references/review.md` | Code review (kebenaran dan kualitas) |
 | `scripts/contrast.py` | Menghitung kontras warna, cukup Python tanpa paket tambahan |
 
@@ -67,7 +67,7 @@ Suite ofensif (recon, kelas kerentanan, chaining, payload, report) hanya untuk t
 | --- | --- |
 | `references/offensive.md` | Aturan keterlibatan, metodologi lima fase, recon, disiplin sesi |
 | `references/offensive-web.md` | Kelas kerentanan web dan API: deteksi dan bukti dampak |
-| `references/offensive-specialized.md` | GraphQL, CI/CD, cloud (pasca-akses), MCP, LLM/agent, mobile |
+| `references/offensive-specialized.md` | GraphQL, CI/CD, cloud (pasca-akses), MCP, LLM/agent, mobile, smart contract/web3, paparan PII |
 | `references/offensive-chaining.md` | Menaikkan temuan lemah jadi kritis, pola rantai, tangga eskalasi |
 | `references/offensive-triage.md` | Gerbang 7 pertanyaan, daftar jangan-submit, CVSS, format laporan |
 | `references/offensive-payloads.md` | Payload probe dan bypass (minimal, non-destruktif) |
@@ -76,13 +76,13 @@ Suite ofensif (recon, kelas kerentanan, chaining, payload, report) hanya untuk t
 
 | Sumber | Yang diambil | Yang sengaja ditinggal |
 | --- | --- | --- |
-| [ECC](https://github.com/affaan-m/ECC) | Validasi di action boundary, fail-closed, otorisasi untuk operasi persis, framing keamanan agentic dan CVE harness, OWASP 2025, konvensi kode dasar | Ratusan skill/hook/terjemahan lain, target coverage, batas baris per fungsi |
+| [ECC](https://github.com/affaan-m/ECC) | Validasi di action boundary, fail-closed, otorisasi untuk operasi persis, framing keamanan agentic dan CVE harness, OWASP 2025, konvensi kode dasar, upload file aman, audit config `.claude/` sendiri | Ratusan skill/hook/terjemahan lain, target coverage, batas baris per fungsi |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Metode audit, klasifikasi introduced/reopened/exposed, pemeriksaan kedua, isolasi tenancy dan salinan turunan, default framework | Mesin audit dengan puluhan sampai ratusan agent |
-| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Ciri UI generik, mobile dan aksesibilitas, kebersihan komentar, larangan data palsu, pola copywriting | Pertanyaan mode tiap sesi, alat kloning piksel |
-| [Agentic-Bug-Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) | **Seluruh alur ofensif terotorisasi**: metodologi, kelas kerentanan, GraphQL/CI-CD/cloud/MCP/LLM, chaining, gerbang triase, CVSS dan format laporan, payload probe | Tooling serangan siap-tembak (skrip password spray, wordlist kredensial, otomasi massal), target di luar scope |
-| [ponytail](https://github.com/DietrichGebert/ponytail) | Kode sesedikit mungkin tetapi tuntas, tanda komentar `shortcut:`/alasan, urutan dan konsekuensi per temuan, level review | Papan tugas, webhook, alur PR otomatis |
-| [no-ai-slop](https://github.com/petergyang/no-ai-slop) | Menyunting tanpa menghilangkan gaya penulis, pola teks hasil generasi | |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Jenis layar (operate/persuade/read), standar minimum, state, animasi, strategi warna, file arah desain, kritik UI | Program terpisah yang harus diunduh, katalog arah desain |
+| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Ciri UI generik, sterile default, mobile dan aksesibilitas, halusinasi kontras, kebersihan komentar, larangan data palsu, pola copywriting | Pertanyaan mode tiap sesi, alat kloning piksel |
+| [Agentic-Bug-Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) | **Seluruh alur ofensif terotorisasi**: metodologi, kelas kerentanan, GraphQL/CI-CD/cloud/MCP/LLM, chaining, gerbang triase, CVSS dan format laporan, payload probe, kelas smart contract/web3, paparan PII | Tooling serangan siap-tembak (skrip password spray, wordlist kredensial, otomasi massal), target di luar scope |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Kode sesedikit mungkin tetapi tuntas, tanda komentar `shortcut:`/alasan dan ledger utangnya, urutan dan konsekuensi per temuan, level review | Papan tugas, webhook, alur PR otomatis |
+| [no-ai-slop](https://github.com/petergyang/no-ai-slop) | Menyunting tanpa menghilangkan gaya penulis, pola teks hasil generasi, portability test, daftar kata penanda generator | |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Jenis layar (operate/persuade/read), standar minimum, craft floor konkret, state, animasi, strategi warna, file arah desain, kritik UI | Program terpisah yang harus diunduh, katalog arah desain |
 
 Pola tulisan generik berbahasa Indonesia serta default Next.js, Rails, Flask, dan Firebase adalah tambahan, bukan dari sumber di atas.
 

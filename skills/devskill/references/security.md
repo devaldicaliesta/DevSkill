@@ -33,6 +33,7 @@ Map each untrusted value to where it lands, and neutralise it there:
 | SQL / NoSQL query | Parameterize. Never build a query by string concatenation. Reject operator objects (`{"$ne":…}`) where a scalar is expected. |
 | Shell / exec | Use an argv array, not a command string; place user values after `--`. Prefer a library call over a shell at all. |
 | File path | Canonicalize, then check it stays within an allowlisted base. Reject `..`, absolute paths, symlinks, null bytes. |
+| File upload | Decide the type from the file's **content** (magic bytes), not the client's MIME or extension — both are attacker-chosen. Cap the byte size and the pixel dimensions (a small file can decode to gigabytes: a pixel flood). For images, decode and re-encode, which drops metadata and trailing bytes, and store the re-encoded copy under a server-generated name, never the client's name or extension. |
 | HTML / DOM | Escape on output; set a Content-Security-Policy; avoid `innerHTML`, `dangerouslySetInnerHTML`, `v-html` with user data. |
 | Outbound URL (SSRF) | Allowlist destinations; resolve the host and block internal ranges and cloud metadata (`169.254.169.254`); re-check after every redirect, not just the first URL. Apply the same policy to PDF renderers, headless browsers and link previewers. |
 | Deserialization / template | Never deserialize untrusted data into objects (pickle, native deserialize); never put user input into a server-side template string. |

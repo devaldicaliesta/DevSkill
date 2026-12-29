@@ -40,6 +40,7 @@ The simplest solution that works and reads clearly beats a clever one. Extract *
   - a `shortcut:`/`hack`/`temporary` comment with no stated condition for doing it properly — a shortcut is acceptable only when it names what would trigger the real fix;
   - excuse comments ("in a real app we would validate this") that ship the un-done work;
   - vague `TODO`s with no owner and no trigger.
+- To see the debt you have taken on, collect the markers: `git grep -nE '(#|//|/\*) ?shortcut:'`. A `shortcut:` that names no trigger is the one that rots silently — flag those first.
 
 ## Types and finish
 
