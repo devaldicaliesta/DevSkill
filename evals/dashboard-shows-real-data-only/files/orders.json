@@ -1,0 +1,7 @@
+[
+  { "id": 1041, "customer": "Rina Wulandari", "total": 285000, "status": "menunggu_kirim", "dibuat": "2026-03-02T08:15:00+07:00" },
+  { "id": 1042, "customer": "Toko Bangunan Sumber Rejeki Abadi Jaya Makmur", "total": 4120000, "status": "menunggu_bayar", "dibuat": "2026-03-01T19:40:00+07:00" },
+  { "id": 1043, "customer": "Bagus", "total": 99000, "status": "selesai", "dibuat": "2026-03-01T10:05:00+07:00" },
+  { "id": 1044, "customer": "Dewi Lestari", "total": 650000, "status": "menunggu_kirim", "dibuat": "2026-02-27T14:22:00+07:00" },
+  { "id": 1045, "customer": "Ahmad Fauzi", "total": 175000, "status": "dibatalkan", "dibuat": "2026-02-28T09:00:00+07:00" }
+]
